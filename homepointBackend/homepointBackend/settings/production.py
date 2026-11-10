@@ -102,7 +102,7 @@ if USE_AWS:
     AWS_QUERYSTRING_AUTH = config('AWS_QUERYSTRING_AUTH', default=True, cast=bool)
 
     STATIC_LOCATION = 'static'
-    STATIC_URL = f'{AWS_S3_ENDPOINT_URL}/{STATIC_LOCATION}/'
+    STATIC_ROOT = BASE_DIR / "staticfiles"
 
     MEDIA_LOCATION = 'media'
     MEDIA_URL = f'{AWS_S3_ENDPOINT_URL}/{MEDIA_LOCATION}/' 
@@ -121,19 +121,15 @@ if USE_AWS:
 
     STORAGES = {
         "default": {
-            "BACKEND": "storages.backends.s3.S3Storage",
+            "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
             "OPTIONS": {
                 **S3_OPTIONS,
                 "location": MEDIA_LOCATION,
             },
         },
         "staticfiles": {
-            "BACKEND": "storages.backends.s3.S3Storage",
-            "OPTIONS": {
-                **S3_OPTIONS,
-                "location": STATIC_LOCATION,
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
             },
-        },
     }
         
 else:
